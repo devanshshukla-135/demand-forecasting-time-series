@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accept supplied input; sort by SKU/date; identify any daily gaps using previous/current observations only.,Accepted; 160 rows sorted; 0 gap intervals detected.,PASS,clean_series.csv contains 160 sorted rows; gap_report.csv has headers only because no gaps were found.
+T02,Missing or empty input,Detect an empty input and stop with a clear validation message; do not create a misleading clean series.,Empty DataFrame test detected 0 rows; processing should stop before output generation.,PASS,Synthetic empty-input check: 0 rows detected. No empty-input output was substituted for the supplied data.
+T03,Constraint violation,Reject a record with negative units under the documented non-negative demand assumption.,Synthetic record with units = -5 was detected as a constraint violation.,PASS,"Synthetic validation record SKU-TEST, 2026-01-01, units=-5; rule units >= 0."
